@@ -63,6 +63,7 @@ class MustUse {
 		'health-check-plugin-force-enable',
 		'health-check-plugin-force-disable',
 		'health-check-theme-force-switch',
+		'health-check-dismiss-notices',
 		'_wpnonce',
 	);
 
@@ -886,7 +887,7 @@ class MustUse {
 
 			\update_option( 'health-check-dashboard-notices', array() );
 
-			\wp_redirect( \admin_url() );
+			\wp_safe_redirect( \remove_query_arg( $this->available_query_args ) );
 			die();
 		}
 
